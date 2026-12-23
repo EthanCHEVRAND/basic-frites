@@ -160,11 +160,13 @@ Créer les cinq migrations suivantes :
 
 | Migration | Champs principaux |
 | --- | --- |
-| `users` | `id`, `name`, `email`, `password`, `role` |
+| `users` | `id`, `name`, `email`, `password`, `role` (migration Laravel existante, complétée par `add_role_to_users_table`) |
 | `formules` | `id`, `nom`, `description`, `prix`, `duree`, `actif` |
 | `abonnements` | `id`, `user_id`, `formule_id`, `date_debut`, `date_fin`, `statut` |
 | `activites` | `id`, `nom`, `description`, `encadrant`, `date_heure`, `capacite` |
 | `reservations` | `id`, `user_id`, `activite_id`, `date_reservation` |
+
+Le rôle `adherent` est attribué par défaut; le rôle d'administration est `admin`. Les clés étrangères empêchent la suppression d'utilisateurs, de formules ou d'activités qui ont un historique associé. Une contrainte unique interdit à un même utilisateur de réserver deux fois la même activité.
 
 Chaque migration comporte :
 
@@ -237,9 +239,9 @@ Pour éviter les dépendances bloquantes, suivre cet ordre :
 
 | Étape | Travail |
 | --- | --- |
-| 1 | Création du projet Laravel et configuration MySQL |
-| 2 | Création des migrations |
-| 3 | Création des modèles et relations |
+| 1 | Création du projet Laravel et configuration MySQL (done) |
+| 2 | Création des migrations (done) |
+| 3 | Création des modèles et relations (done) |
 | 4 | Authentification (inscription, connexion, déconnexion) |
 | 5 | Gestion des rôles et middleware |
 | 6 | CRUD des formules |
